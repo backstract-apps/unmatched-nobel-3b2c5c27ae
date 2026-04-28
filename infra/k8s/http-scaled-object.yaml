@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: unmatched-nobel-3b2c5c27ae-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-2e30e2-coll-c7de2def4b8b4bfa9f417bebb9595ea7/ # e.g. /infallible-naveen-... unmatched-nobel-3b2c5c27ae/
+  scaleTargetRef:
+    name: unmatched-nobel-3b2c5c27ae-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: unmatched-nobel-3b2c5c27ae-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
